@@ -2,8 +2,9 @@ import 'package:sqflite/sqflite.dart';
 import 'package:path/path.dart';
 import '../models/expense.dart';
 import '../models/category.dart';
+import 'IDatabaseService.dart';
 
-class DatabaseService {
+class DatabaseService implements IDatabaseService {
   static Database? _database;
 
   Future<Database> get database async {
@@ -59,11 +60,13 @@ class DatabaseService {
     await db.insert('settings', {'key': 'language', 'value': 'ru'});
   }
 
+  @override
   Future<int> insertExpense(Expense expense) async {
     final db = await database;
     return await db.insert('expenses', expense.toMap());
   }
 
+  @override
   Future<int> updateExpense(Expense expense) async {
     final db = await database;
     return await db.update(
@@ -74,6 +77,7 @@ class DatabaseService {
     );
   }
 
+  @override
   Future<int> deleteExpense(int id) async {
     final db = await database;
     return await db.delete(
@@ -83,6 +87,7 @@ class DatabaseService {
     );
   }
 
+  @override
   Future<List<Expense>> getExpenses({String? searchQuery}) async {
     final db = await database;
     String? whereClause;
@@ -102,6 +107,7 @@ class DatabaseService {
     return List.generate(maps.length, (i) => Expense.fromMap(maps[i]));
   }
 
+  @override
   Future<List<Expense>> getExpensesByDateRange(DateTime start, DateTime end) async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query(
@@ -113,17 +119,20 @@ class DatabaseService {
     return List.generate(maps.length, (i) => Expense.fromMap(maps[i]));
   }
 
+  @override
   Future<List<ExpenseCategory>> getCategories() async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query('categories');
     return List.generate(maps.length, (i) => ExpenseCategory.fromMap(maps[i]));
   }
 
+  @override
   Future<int> insertCategory(ExpenseCategory category) async {
     final db = await database;
     return await db.insert('categories', category.toMap());
   }
 
+  @override
   Future<int> updateCategory(ExpenseCategory category) async {
     final db = await database;
     return await db.update(
@@ -134,6 +143,7 @@ class DatabaseService {
     );
   }
 
+  @override
   Future<int> deleteCategory(int id) async {
     final db = await database;
     return await db.delete(
@@ -143,6 +153,7 @@ class DatabaseService {
     );
   }
 
+  @override
   Future<String> getSetting(String key) async {
     final db = await database;
     final List<Map<String, dynamic>> maps = await db.query(
@@ -154,6 +165,7 @@ class DatabaseService {
     return maps.first['value'];
   }
 
+  @override
   Future<void> setSetting(String key, String value) async {
     final db = await database;
     await db.insert(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/expense.dart';
 import '../models/category.dart';
-import '../services/database_service.dart';
+import '../services/IDatabaseService.dart';
 import '../services/locale_service.dart';
 import '../theme/app_theme.dart';
 
@@ -24,7 +24,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
   }
 
   Future<void> _loadData() async {
-    final db = Provider.of<DatabaseService>(context, listen: false);
+    final db = Provider.of<IDatabaseService>(context, listen: false);
     final expenses = await db.getExpenses();
     final categories = await db.getCategories();
     setState(() {

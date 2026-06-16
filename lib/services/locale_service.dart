@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'database_service.dart';
+import 'IDatabaseService.dart';
 
 class LocaleService extends ChangeNotifier {
-  final DatabaseService _db;
+  final IDatabaseService _db;
   Locale _locale = const Locale('ru');
 
   LocaleService(this._db);

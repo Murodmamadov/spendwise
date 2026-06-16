@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'services/database_service.dart';
+import 'services/IDatabaseService.dart';
+import 'services/database_factory.dart';
 import 'services/locale_service.dart';
 import 'theme/app_theme.dart';
 import 'screens/home_screen.dart';
@@ -11,14 +12,14 @@ import 'screens/budget_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  final db = DatabaseService();
+  final IDatabaseService db = createDatabaseService();
   final localeService = LocaleService(db);
   await localeService.loadLocale();
 
   runApp(
     MultiProvider(
       providers: [
-        Provider<DatabaseService>.value(value: db),
+        Provider<IDatabaseService>.value(value: db),
         ChangeNotifierProvider<LocaleService>.value(value: localeService),
       ],
       child: const SpendWiseApp(),

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/expense.dart';
 import '../models/category.dart';
-import '../services/database_service.dart';
+import '../services/IDatabaseService.dart';
 import '../services/locale_service.dart';
 import '../theme/app_theme.dart';
 
@@ -26,7 +26,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
   }
 
   Future<void> _loadCategories() async {
-    final db = Provider.of<DatabaseService>(context, listen: false);
+    final db = Provider.of<IDatabaseService>(context, listen: false);
     final categories = await db.getCategories();
     setState(() {
       _categories = categories;
@@ -48,7 +48,7 @@ class _AddExpenseScreenState extends State<AddExpenseScreen> {
       return;
     }
 
-    final db = Provider.of<DatabaseService>(context, listen: false);
+    final db = Provider.of<IDatabaseService>(context, listen: false);
     final expense = Expense(
       amount: amount,
       categoryId: _selectedCategoryId ?? _categories.first.id!,

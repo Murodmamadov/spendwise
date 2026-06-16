@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/expense.dart';
 import '../models/category.dart';
-import '../services/database_service.dart';
+import '../services/IDatabaseService.dart';
 import '../services/locale_service.dart';
 import '../theme/app_theme.dart';
 import '../widgets/expense_card.dart';
@@ -26,7 +26,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Future<void> _loadData() async {
-    final db = Provider.of<DatabaseService>(context, listen: false);
+    final db = Provider.of<IDatabaseService>(context, listen: false);
     final expenses = await db.getExpenses(searchQuery: _searchQuery);
     final categories = await db.getCategories();
     setState(() {
@@ -58,7 +58,7 @@ class _HistoryScreenState extends State<HistoryScreen> {
   }
 
   Future<void> _deleteExpense(int id) async {
-    final db = Provider.of<DatabaseService>(context, listen: false);
+    final db = Provider.of<IDatabaseService>(context, listen: false);
     await db.deleteExpense(id);
     await _loadData();
   }
